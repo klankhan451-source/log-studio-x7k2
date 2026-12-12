@@ -78,7 +78,7 @@ label{display:block;font-weight:bold;margin:13px 0 6px}select,input{width:100%;p
 .cover .ecg{width:78%;margin:6px auto}
 .cover .corner{position:absolute;font-size:64px;z-index:2}
 /* ---------- interior ---------- */
-table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3c4;padding:7px 6px;font-size:13px;text-align:left}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th,td{word-wrap:break-word}th,td{border:1px solid #9fb3c4;padding:7px 6px;font-size:13px;text-align:left}
 th{color:#fff;font-weight:bold}
 tbody tr:nth-child(even) td{background:#f2f7fb}
 .large td{height:44px;font-size:16px}.normal td{height:32px}
@@ -98,7 +98,7 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 .bigcover{max-width:380px;height:500px;overflow:hidden;margin:14px auto;text-align:center}.bigcover .page{transform:scale(.42);transform-origin:top center;margin:0 auto}
 @media(max-width:560px){.gallery{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.mini{height:128px}}
 @media print{body{background:#fff}header,.noprint{display:none!important}.wrap{padding:0;max-width:none}.page{margin:0;box-shadow:none;page-break-after:always;page-break-inside:avoid}.page:last-child{page-break-after:auto}}
-</style><style id="printSize">@page{size:8.5in 11in;margin:0}</style></head><body>
+</style><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><style id="printSize">@page{size:8.5in 11in;margin:0}</style></head><body>
 <header class="noprint"><h1>LogBook Studio Pro</h1><p>Make a ready-to-publish KDP log book in minutes — premium navy covers for all 30 templates, no credits, no subscription.</p></header>
 <div class="wrap">
 <div id="gate" class="card noprint"><h2>Enter your licence</h2><p class="hint">Use the name and code from your claim page. Personal licence — the books you create are yours to publish and sell on KDP &amp; Etsy.</p>
@@ -112,8 +112,8 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 <div id="liveCover" class="bigcover"></div>
 <h2>STEP 3 — Title &amp; size</h2>
 <select id="tpl" style="display:none"></select>
-<div class="row"><div><label>Book title</label><input id="title"></div><div><label>Author / brand name</label><input id="author" value="Your Name"></div></div>
-<label>Your own columns (optional, comma separated — replaces template columns)</label><input id="custom" placeholder="Date, Item, Amount, Notes">
+<div class="row"><div><label>Book title</label><input id="title"></div><div><label>Author / brand name</label><input id="author" placeholder="e.g. John Smith — leave blank for no name"></div></div>
+<p class="hint" id="colwarn" style="color:#b00020;font-weight:bold"></p><label>Your own columns (optional, comma separated — replaces template columns)</label><input id="custom" placeholder="Date, Item, Amount, Notes">
 <div class="row">
 <div><label>Trim size</label><select id="trim"><option value="8.5x11">8.5 x 11 in</option><option value="8x10">8 x 10 in</option><option value="7x10">7 x 10 in</option><option value="6x9">6 x 9 in</option><option value="8.25x11">8.25 x 11 in</option></select></div>
 <div><label>Log pages</label><select id="pages"><option>50</option><option selected>100</option><option>120</option><option>150</option><option>200</option></select></div>
@@ -148,14 +148,17 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 <option value="botanical">Botanical Rings</option><option value="stripe">Bold Diagonal</option></optgroup></select></div></div>
 <p class="hint"><b>Premium Navy is the default for all 30 books</b> — deep navy cover, series badge, big hero picture, huge white + gold title and clean page/size pills, with a matching navy interior and back cover. Or pick from 20 more cover designs in the styles KDP buyers actually buy — interior-preview, floral pastel, boho minimal, vintage retro, dark clinical, kawaii, luxury black &amp; gold, watercolor, garden, nautical, rustic, corporate and premium colourful. The interior pages, headers, rows and page numbers automatically match the style you pick.</p>
 <button class="big" onclick="generate()">▶ STEP 4 — GENERATE MY BOOK</button>
-<button class="big ghost" onclick="window.print()">PRINT / SAVE AS PDF</button>
+<button class="big" id="dlInterior" onclick="downloadInterior()">⬇ DOWNLOAD INTERIOR PDF (for KDP)</button>
+<button class="big" id="dlWrap" onclick="downloadWrap()">⬇ DOWNLOAD WRAP COVER PDF (back + spine + front)</button>
+<button class="big ghost" onclick="window.print()">PRINT / SAVE AS PDF (backup)</button>
+<p class="hint"><b>KDP upload:</b> 1) Download Interior PDF → upload as manuscript. 2) Download Wrap Cover PDF → upload as cover. Check both in KDP Print Previewer.</p>
 <p class="hint" id="info"></p></div>
 <div id="preview"></div>
 </div></div>
 <script>
 const T=[
 ["Blood Pressure Log","Date,Time,Systolic,Diastolic,Pulse,Notes","❤️"],["Blood Sugar Log","Date,Time,Before Meal,After Meal,Medicine,Notes","🩸"],
-["Medication Tracker","Date,Medicine,Dose,Time Taken,Side Effects,Notes","💊"],["Mileage Log","Date,From,To,Start Miles,End Miles,Total,Purpose","🚗"],
+["Medication Tracker","Date,Medicine,Dose,Time Taken,Side Effects,Notes","💊"],["Mileage Log","Date,From,To,Start Odometer,End Odometer,Trip Miles,Purpose","🚗"],
 ["Vehicle Maintenance Log","Date,Mileage,Service,Cost,Next Due,Notes","🔧"],["Truck Driver Log","Date,Start,End,Hours,Miles,Load,Notes","🚚"],
 ["Fishing Log","Date,Place,Weather,Bait,Fish Caught,Weight,Notes","🎣"],["Hunting Log","Date,Place,Weather,Seen,Harvest,Notes","🦌"],
 ["Rental Property Log","Date,Tenant,Rent Due,Rent Paid,Repairs,Notes","🏠"],["Cleaning Schedule Log","Date,Room,Task,Done By,Time,Notes","🧹"],
@@ -372,6 +375,8 @@ function buildGalleries(){
  $('tplGallery').innerHTML=T.map((t,i)=>`<div class="thumb ${i===ti?'sel':''}" onclick="pickTpl(${i})">${miniCover('linear-gradient(160deg,#14579f,#041c3a)',0,t[2],t[0],NAVY[i][0])}${esc(t[0])}</div>`).join('');
  const st=$('style').value,t=T[ti];
  $('styleGallery').innerHTML=STYLE_DEFS.map(d=>`<div class="thumb ${d[0]===st?'sel':''}" onclick="pickStyle('${d[0]}')">${miniCover(d[2],d[3],t[2],$('title').value||t[0],NAVY[ti][1])}${d[1]}</div>`).join('');
+ const _cols=($('custom').value.trim()||T[ti][1]).split(',').filter(Boolean),_w=+$('trim').value.split('x')[0];
+ $('colwarn').textContent=(_cols.length>=7&&_w<=6)?'⚠ 7 columns is very tight at 6 × 9 in — choose 8.5 × 11 or 8 × 10 for easy writing.':'';
  updateLiveCover();
 }
 function pickTpl(i){$('tpl').value=i;sync();buildGalleries()}
@@ -381,7 +386,7 @@ function updateLiveCover(){
  const o={w,h,pages:+$('pages').value,large:$('print').value==='large',p:palette($('anycolor').value),title:esc($('title').value||t[0]),author:esc($('author').value),icon:t[2],style:$('style').value,cols:t[1].split(','),meta:NAVY[$('tpl').value],plainTitle:$('title').value||t[0]};
  $('liveCover').innerHTML='<p class="hint" style="text-align:center"><b>👀 Your cover will look like this:</b></p>'+frontCover(o);
 }
-['title','author','trim','pages','print','anycolor','color'].forEach(id=>$(id).addEventListener('input',buildGalleries));
+['title','author','trim','pages','print','anycolor','color','custom'].forEach(id=>$(id).addEventListener('input',buildGalleries));
 buildGalleries();
 
 function generate(){
@@ -397,7 +402,10 @@ function generate(){
  <p style="border-bottom:3px solid ${p.c2};height:52px"></p>
  <h3 style="margin-top:64px;color:${p.deep}">How to use</h3>
  <p style="line-height:1.7;font-size:16px">Write one entry on each line. Keep this book in one place and fill it in every day — small daily notes become a record you can trust.</p></div></div>`;
- const head='<thead><tr>'+cols.map(c=>`<th style="background:${th.th};border-color:${th.border}">${esc(c)}</th>`).join('')+'</tr></thead>';
+ const colW=c=>{c=c.toLowerCase();if(/notes|purpose|address|homework|side effects|symptoms|what helped|teacher/.test(c))return 2.3;if(/name|client|student|plant|book|website|medicine|exercise|item|tenant|service|piece|room|task|hive|category|colour|color|breakfast|lunch|dinner|snacks|food/.test(c))return 1.55;if(/from|to|place|start|end|username|password|phone|email|author|weather|bait/.test(c))return 1.3;if(/date/.test(c))return 1.05;if(/time|hours|miles|amount|price|cost|weight|total|rent|paid|due|sets|reps|pages|rating|flow|pain|mood|energy|sleep|dose|eggs|sold|feed|minutes|calories|waist|pulse|systolic|diastolic|meal|seen|harvest|catch|diaper/.test(c))return .85;return 1};
+ const _tw=cols.reduce((a,c)=>a+colW(c),0);
+ const colgroup='<colgroup>'+cols.map(c=>`<col style="width:${(colW(c)/_tw*100).toFixed(1)}%">`).join('')+'</colgroup>';
+ const head=colgroup+'<thead><tr>'+cols.map(c=>`<th style="background:${th.th};border-color:${th.border}">${esc(c)}</th>`).join('')+'</tr></thead>';
  const body='<tbody>'+Array.from({length:rows},(_,ri)=>'<tr>'+cols.map(()=>`<td style="border-color:${th.border};${ri%2?`background:${th.alt}`:''}"></td>`).join('')+'</tr>').join('')+'</tbody>';
  const pageHead=label=>`<div class="pagehead" style="background:${th.head};border-radius:${th.radius};font-family:${th.font}"><span class="pi">${t[2]}</span><h3>${label}</h3></div>`;
  if(t[3]==='az'){const per=Math.max(1,Math.round(pages/26));logPages=26*per;
@@ -407,9 +415,47 @@ function generate(){
    html+=`<div class="page" style="width:${w}in;height:${h}in">${pageHead(title)}<table class="${large?'large':'normal'}">${head}${body}</table><div class="pageno" style="background:${th.head};border-radius:${th.radius}">${q}</div></div>`;
  if((1+logPages)%2){notesPage=true;html+=`<div class="page" style="width:${w}in;height:${h}in">${pageHead('Notes')}${`<p style="border-bottom:2px solid ${p.soft};height:38px"></p>`.repeat(large?14:20)}</div>`}
  html+=backCover(o);
- $('preview').innerHTML=html;
+ window._book={w,h,pages,interior:1+logPages+(notesPage?1:0),title:($('title').value||t[0])};$('preview').innerHTML=html;
  const interior=1+logPages+(notesPage?1:0),spine=interior*0.002252;
- $('info').innerHTML=`<span class="ok">Book ready — premium navy cover included.</span> ${interior} interior pages (title page + ${logPages} log pages${notesPage?' + notes page':''}), plus front/back cover preview. KDP wrap size for white paper: <b>${(0.25+2*w+spine).toFixed(3)} x ${(h+0.25).toFixed(2)} in</b> (spine ${spine.toFixed(3)} in). Print / Save as PDF at 100% with no margins and background graphics ON; for KDP upload the interior pages (not the first/last cover preview) and check in KDP Print Previewer before publishing.`;
+ $('info').innerHTML=`<span class="ok">Book ready — premium navy cover included.</span> ${interior} interior pages (title page + ${logPages} log pages${notesPage?' + notes page':''}), plus front/back cover preview. KDP wrap size for white paper: <b>${(0.25+2*w+spine).toFixed(3)} x ${(h+0.25).toFixed(2)} in</b> (spine ${spine.toFixed(3)} in). Use the two DOWNLOAD buttons above for KDP (Interior PDF + Wrap Cover PDF), then check in KDP Print Previewer before publishing.`;
  $('preview').scrollIntoView({behavior:'smooth'});
+}
+
+async function ensureBook(){if(!window._book||!document.querySelector('#preview .page'))generate();await new Promise(r=>setTimeout(r,350));}
+async function capture(el){return html2canvas(el,{scale:2,useCORS:true,backgroundColor:'#ffffff',logging:false});}
+async function downloadInterior(){
+ const btn=$('dlInterior');btn.disabled=true;const old=btn.textContent;
+ try{await ensureBook();const {w,h,title}=window._book;
+  const pages=[...document.querySelectorAll('#preview .page')].slice(1,-1);
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'in',format:[w,h],orientation:w>h?'landscape':'portrait'});
+  for(let i=0;i<pages.length;i++){btn.textContent=`Making interior PDF… page ${i+1} / ${pages.length}`;
+   const c=await capture(pages[i]);if(i)pdf.addPage([w,h],w>h?'landscape':'portrait');
+   pdf.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,w,h);}
+  pdf.save(title.replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-')+'-INTERIOR.pdf');
+  $('info').innerHTML='<span class="ok">Interior PDF downloaded.</span> Now download the Wrap Cover PDF too.';
+ }catch(e){$('info').innerHTML='<span class="err">PDF failed: '+e.message+' — try PRINT / SAVE AS PDF.</span>'}
+ btn.disabled=false;btn.textContent=old;
+}
+async function downloadWrap(){
+ const btn=$('dlWrap');btn.disabled=true;const old=btn.textContent;btn.textContent='Making wrap cover PDF…';
+ try{await ensureBook();const {w,h,interior,title}=window._book;
+  const spine=interior*0.002252,wrapW=0.25+2*w+spine,wrapH=h+0.25;
+  const all=[...document.querySelectorAll('#preview .page')];
+  const wrap=document.createElement('div');
+  wrap.style.cssText=`position:fixed;left:-99999px;top:0;display:flex;width:${wrapW}in;height:${wrapH}in;background:#041c3a;overflow:hidden`;
+  const back=all[all.length-1].cloneNode(true),front=all[0].cloneNode(true);
+  [back,front].forEach(c=>{c.style.width=(w+0.125)+'in';c.style.height=wrapH+'in';c.style.margin='0';c.style.flex='none';c.style.boxShadow='none'});
+  const sp=document.createElement('div');
+  sp.style.cssText=`width:${spine}in;height:${wrapH}in;flex:none;background:linear-gradient(180deg,#06264d,#041c3a);color:#ffe9a8;display:flex;align-items:center;justify-content:center;overflow:hidden`;
+  if(spine>=0.25)sp.innerHTML=`<div style="transform:rotate(90deg);white-space:nowrap;font-weight:bold;letter-spacing:2px;font-size:15px">${esc(title.toUpperCase())}</div>`;
+  wrap.append(back,sp,front);document.body.appendChild(wrap);
+  await new Promise(r=>setTimeout(r,300));
+  const c=await capture(wrap);wrap.remove();
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'in',format:[wrapW,wrapH],orientation:'landscape'});
+  pdf.addImage(c.toDataURL('image/jpeg',.94),'JPEG',0,0,wrapW,wrapH);
+  pdf.save(title.replace(/[^\w ]+/g,'').trim().replace(/\s+/g,'-')+'-WRAP-COVER.pdf');
+  $('info').innerHTML=`<span class="ok">Wrap cover PDF downloaded</span> (${wrapW.toFixed(3)} × ${wrapH.toFixed(2)} in, spine ${spine.toFixed(3)} in, white paper).`;
+ }catch(e){$('info').innerHTML='<span class="err">Cover PDF failed: '+e.message+'</span>'}
+ btn.disabled=false;btn.textContent=old;
 }
 </script></body></html>
