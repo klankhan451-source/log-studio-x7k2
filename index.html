@@ -87,6 +87,16 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 .pagehead .pi{font-size:26px}.pagehead h3{margin:0;font-size:19px;letter-spacing:.4px}
 .az{font-size:54px;font-weight:bold;padding-bottom:8px}
 .belongs{border-radius:18px;padding:34px 36px;color:#243447}
+
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.step{flex:1;min-width:150px;background:#eaf2fb;border:2px solid #b9cfdd;border-radius:12px;padding:12px;text-align:center;font-weight:bold;color:#173f6e}.step b{display:block;font-size:24px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin:10px 0}
+.thumb{cursor:pointer;border:3px solid #d9e0e6;border-radius:14px;padding:8px;background:#fff;text-align:center;font-size:13px;font-weight:bold}
+.thumb:hover{border-color:#ff8a00}.thumb.sel{border-color:#ff8a00;box-shadow:0 0 0 3px #ffe1b8;background:#fff8ee}
+.mini{height:150px;border-radius:9px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;margin-bottom:7px;overflow:hidden}
+.mini .ic{font-size:44px;line-height:1}.mini .tt{font-size:13px;font-weight:900;text-transform:uppercase;line-height:1.15}.mini .tg{font-size:9px;opacity:.95}
+.mini.light{color:#333;border:1px solid #ddd}
+.bigcover{max-width:380px;height:500px;overflow:hidden;margin:14px auto;text-align:center}.bigcover .page{transform:scale(.42);transform-origin:top center;margin:0 auto}
+@media(max-width:560px){.gallery{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.mini{height:128px}}
 @media print{body{background:#fff}header,.noprint{display:none!important}.wrap{padding:0;max-width:none}.page{margin:0;box-shadow:none;page-break-after:always;page-break-inside:avoid}.page:last-child{page-break-after:auto}}
 </style><style id="printSize">@page{size:8.5in 11in;margin:0}</style></head><body>
 <header class="noprint"><h1>LogBook Studio Pro</h1><p>Make a ready-to-publish KDP log book in minutes — premium navy covers for all 30 templates, no credits, no subscription.</p></header>
@@ -96,8 +106,12 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 <button class="big" onclick="unlock()">OPEN STUDIO</button><p id="gmsg"></p></div>
 
 <div id="studio" style="display:none">
-<div class="card noprint"><h2>1. Choose your log book</h2>
-<label>Template (30 ready templates)</label><select id="tpl"></select>
+<div class="card noprint"><div class="steps"><div class="step"><b>1</b>Pick your book 👇</div><div class="step"><b>2</b>Pick cover design 🎨</div><div class="step"><b>3</b>Write title ✏️</div><div class="step"><b>4</b>GENERATE ▶️</div></div>
+<h2>STEP 1 — Pick your book (tap a picture)</h2><div id="tplGallery" class="gallery"></div>
+<h2>STEP 2 — Pick your cover design (tap a cover)</h2><p class="hint">This is exactly how your book cover will look. Tap one.</p><div id="styleGallery" class="gallery"></div>
+<div id="liveCover" class="bigcover"></div>
+<h2>STEP 3 — Title &amp; size</h2>
+<select id="tpl" style="display:none"></select>
 <div class="row"><div><label>Book title</label><input id="title"></div><div><label>Author / brand name</label><input id="author" value="Your Name"></div></div>
 <label>Your own columns (optional, comma separated — replaces template columns)</label><input id="custom" placeholder="Date, Item, Amount, Notes">
 <div class="row">
@@ -111,7 +125,7 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 <option value="#0b6e4f">Emerald Green</option><option value="#173f6e">Navy Blue</option><option value="#b8860b">Mustard Gold</option>
 <option value="#0fa3a3">Turquoise</option><option value="#8e2455">Burgundy Berry</option><option value="#3a2e8f">Indigo Violet</option></select></div>
 <div><label>Any colour</label><input type="color" id="anycolor" value="#0e7c86" style="height:46px;padding:4px"></div>
-<div><label>Cover + interior style (Premium Navy + 20 more)</label><select id="style">
+<div style="display:none"><label>Style</label><select id="style">
 <optgroup label="Premium Navy (recommended)">
 <option value="navy" selected>Premium Navy — deep navy, gold &amp; orange (all 30 books)</option></optgroup>
 <optgroup label="Best-seller styles">
@@ -133,7 +147,7 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 <option value="bloom">Colour Bloom</option><option value="geometric">Geometric Pop</option><option value="stars">Starlight Dots</option>
 <option value="botanical">Botanical Rings</option><option value="stripe">Bold Diagonal</option></optgroup></select></div></div>
 <p class="hint"><b>Premium Navy is the default for all 30 books</b> — deep navy cover, series badge, big hero picture, huge white + gold title and clean page/size pills, with a matching navy interior and back cover. Or pick from 20 more cover designs in the styles KDP buyers actually buy — interior-preview, floral pastel, boho minimal, vintage retro, dark clinical, kawaii, luxury black &amp; gold, watercolor, garden, nautical, rustic, corporate and premium colourful. The interior pages, headers, rows and page numbers automatically match the style you pick.</p>
-<button class="big" onclick="generate()">GENERATE MY BOOK</button>
+<button class="big" onclick="generate()">▶ STEP 4 — GENERATE MY BOOK</button>
 <button class="big ghost" onclick="window.print()">PRINT / SAVE AS PDF</button>
 <p class="hint" id="info"></p></div>
 <div id="preview"></div>
@@ -350,6 +364,26 @@ function backCover(o){
  <div class="auth">${o.author}</div></div>
  <div class="barcode">ISBN / BARCODE<br>AREA</div></div>`;
 }
+
+const STYLE_DEFS=[["navy","⭐ Premium Navy","linear-gradient(160deg,#14579f,#041c3a)",0],["preview","Interior Preview","linear-gradient(180deg,#fff,#e8eef4)",1],["clinical","Dark Clinical","linear-gradient(180deg,#222,#111)",0],["floral","🌸 Floral Pastel","linear-gradient(180deg,#fff0f5,#ffd6e7)",1],["boho","Boho Minimal","linear-gradient(180deg,#f7efe3,#e8c39a)",1],["vintage","Vintage Retro","repeating-linear-gradient(180deg,#e4572e 0 14px,#f2a03d 14px 28px,#fdf3df 28px 90px)",1],["kawaii","💗 Kawaii Cute","linear-gradient(180deg,#fff0f7,#cfeeff)",1],["luxury","Luxury Black Gold","linear-gradient(160deg,#111,#3a2f10)",0],["watercolor","Watercolor","linear-gradient(135deg,#dbeafe,#fbcfe8,#fef3c7)",1],["garden","🌿 Botanical","linear-gradient(180deg,#f4fbf0,#bfe3b0)",1],["nautical","⚓ Nautical","linear-gradient(180deg,#0b2a4a,#0e7c86)",0],["rustic","Rustic Kraft","linear-gradient(180deg,#e8d5b5,#c49a5c)",1],["corporate","Corporate","linear-gradient(180deg,#173f6e,#2456c8)",0],["gradient","Sunset Gradient","linear-gradient(150deg,#7b2d8b,#e4572e,#f2a03d)",0],["waves","Ocean Waves","linear-gradient(180deg,#0e7c86,#38b6c9)",0],["royal","Royal Gold","linear-gradient(150deg,#3a2e8f,#7b2d8b)",0],["bloom","Colour Bloom","linear-gradient(150deg,#d6336c,#f78fb3,#ffd166)",0],["geometric","Geometric Pop","linear-gradient(135deg,#2456c8 50%,#ff8a00 50%)",0],["stars","Starlight Dots","radial-gradient(circle,#fff 2px,transparent 3px) 0 0/22px 22px,linear-gradient(160deg,#173f6e,#3a2e8f)",0],["botanical","Botanical Rings","linear-gradient(160deg,#0b6e4f,#66bb6a)",0],["stripe","Bold Diagonal","linear-gradient(115deg,#2456c8 55%,#ffd166 55% 62%,#fff 62% 65%,#2456c8 65%)",0]];
+function miniCover(bg,light,icon,title,tag){return `<div class="mini ${light?'light':''}" style="background:${bg}"><div class="ic">${icon}</div><div class="tt">${esc(title)}</div><div class="tg">${esc(tag||'')}</div></div>`}
+function buildGalleries(){
+ const ti=+$('tpl').value;
+ $('tplGallery').innerHTML=T.map((t,i)=>`<div class="thumb ${i===ti?'sel':''}" onclick="pickTpl(${i})">${miniCover('linear-gradient(160deg,#14579f,#041c3a)',0,t[2],t[0],NAVY[i][0])}${esc(t[0])}</div>`).join('');
+ const st=$('style').value,t=T[ti];
+ $('styleGallery').innerHTML=STYLE_DEFS.map(d=>`<div class="thumb ${d[0]===st?'sel':''}" onclick="pickStyle('${d[0]}')">${miniCover(d[2],d[3],t[2],$('title').value||t[0],NAVY[ti][1])}${d[1]}</div>`).join('');
+ updateLiveCover();
+}
+function pickTpl(i){$('tpl').value=i;sync();buildGalleries()}
+function pickStyle(v){$('style').value=v;buildGalleries()}
+function updateLiveCover(){
+ const t=T[$('tpl').value],[w,h]=$('trim').value.split('x').map(Number);
+ const o={w,h,pages:+$('pages').value,large:$('print').value==='large',p:palette($('anycolor').value),title:esc($('title').value||t[0]),author:esc($('author').value),icon:t[2],style:$('style').value,cols:t[1].split(','),meta:NAVY[$('tpl').value],plainTitle:$('title').value||t[0]};
+ $('liveCover').innerHTML='<p class="hint" style="text-align:center"><b>👀 Your cover will look like this:</b></p>'+frontCover(o);
+}
+['title','author','trim','pages','print','anycolor','color'].forEach(id=>$(id).addEventListener('input',buildGalleries));
+buildGalleries();
+
 function generate(){
  const t=T[$('tpl').value],cols=($('custom').value.trim()||t[1]).split(',').map(s=>s.trim()).filter(Boolean);
  const [w,h]=$('trim').value.split('x').map(Number),pages=+$('pages').value,large=$('print').value==='large';
