@@ -38,6 +38,19 @@ label{display:block;font-weight:bold;margin:13px 0 6px}select,input{width:100%;p
 .cover .blurb{max-width:5.6in;margin:26px auto 0;padding:24px 28px;border-radius:18px;background:rgba(255,255,255,.94);color:#243447;font-size:17px;line-height:1.65;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.28)}
 .cover .blurb b{color:#173f6e}
 .cover .barcode{position:absolute;right:.55in;bottom:.5in;z-index:4;width:1.9in;height:1.15in;background:#fff;border-radius:8px;color:#333;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;text-align:center;padding:8px}
+
+/* ---- light / niche cover variants ---- */
+.cover.light{color:#2b2b2b}.cover.light h2{text-shadow:none}.cover.light .sub{color:#555;text-shadow:none}
+.cover.light .pill{background:#fff;color:#8a5a2b;border-color:#d9b380}
+.cover.light .auth{color:#8a5a2b;text-shadow:none}
+.cover.serif h2{font-family:Georgia,'Times New Roman',serif}
+.cover.script h2{font-family:Georgia,serif;font-style:italic;font-weight:normal}
+.cover .arch{position:absolute;left:50%;top:9%;transform:translateX(-50%);width:62%;height:58%;border-radius:999px 999px 24px 24px}
+.cover .stitch{position:absolute;inset:.35in;border:3px dashed rgba(120,72,20,.55);border-radius:14px}
+.cover .mocktable{background:#fff;border:3px solid #222;border-radius:10px;padding:14px;width:4.9in;box-shadow:0 18px 40px rgba(0,0,0,.25);color:#222;text-align:left}
+.cover .mocktable table th{background:#222;font-size:12px;padding:6px}.cover .mocktable table td{height:26px;border-color:#bbb}
+.cover .ecg{width:78%;margin:6px auto}
+.cover .corner{position:absolute;font-size:64px;z-index:2}
 /* ---------- interior ---------- */
 table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3c4;padding:7px 6px;font-size:13px;text-align:left}
 th{color:#fff;font-weight:bold}
@@ -72,11 +85,26 @@ tbody tr:nth-child(even) td{background:#f2f7fb}
 <option value="#0b6e4f">Emerald Green</option><option value="#173f6e">Navy Blue</option><option value="#b8860b">Mustard Gold</option>
 <option value="#0fa3a3">Turquoise</option><option value="#8e2455">Burgundy Berry</option><option value="#3a2e8f">Indigo Violet</option></select></div>
 <div><label>Any colour</label><input type="color" id="anycolor" value="#0e7c86" style="height:46px;padding:4px"></div>
-<div><label>Cover style (8 premium designs)</label><select id="style">
+<div><label>Cover + interior style (20 designs)</label><select id="style">
+<optgroup label="Best-seller styles">
+<option value="preview">Interior Preview (shows the table)</option>
+<option value="clinical">Dark Clinical + Heartbeat Line</option>
+<option value="floral">Floral Pastel (for women)</option>
+<option value="boho">Boho Minimal Arch</option>
+<option value="vintage">Vintage Retro Stripes</option>
+<option value="kawaii">Kawaii Cute Pastel</option>
+<option value="luxury">Luxury Black &amp; Gold</option>
+<option value="watercolor">Soft Watercolor Wash</option></optgroup>
+<optgroup label="Niche styles">
+<option value="garden">Botanical Garden Leaves</option>
+<option value="nautical">Nautical / Outdoor Adventure</option>
+<option value="rustic">Rustic Kraft Farmhouse</option>
+<option value="corporate">Modern Corporate (work logs)</option></optgroup>
+<optgroup label="Premium colourful">
 <option value="gradient">Sunset Gradient</option><option value="waves">Ocean Waves</option><option value="royal">Royal Gold Frame</option>
 <option value="bloom">Colour Bloom</option><option value="geometric">Geometric Pop</option><option value="stars">Starlight Dots</option>
-<option value="botanical">Botanical Rings</option><option value="stripe">Bold Diagonal</option></select></div></div>
-<p class="hint">Every cover is full-colour: a rich gradient made from your colour, gold accents, a big category icon, and a matching back cover with blurb + barcode area. Interior headers and page numbers match your cover colour automatically.</p>
+<option value="botanical">Botanical Rings</option><option value="stripe">Bold Diagonal</option></optgroup></select></div></div>
+<p class="hint">20 cover designs in the styles KDP buyers actually buy — interior-preview, floral pastel, boho minimal, vintage retro, dark clinical, kawaii, luxury black &amp; gold, watercolor, garden, nautical, rustic, corporate and premium colourful. The interior pages, headers, rows and page numbers automatically match the style you pick.</p>
 <button class="big" onclick="generate()">GENERATE MY BOOK</button>
 <button class="big ghost" onclick="window.print()">PRINT / SAVE AS PDF</button>
 <p class="hint" id="info"></p></div>
@@ -138,19 +166,74 @@ function coverArt(style,p){
  const plus=Array.from({length:14},(_,i)=>`<div style="position:absolute;left:${(i*67)%94}%;top:${(i*83)%92}%;color:rgba(255,255,255,.28);font-size:${22+(i%3)*14}px;font-weight:bold">✦</div>`).join('');
  return `<div class="art"><div class="beam"></div>${extra}${plus}<div class="vignette"></div></div>`;
 }
+
+const META={
+ preview:{light:1,bg:p=>`linear-gradient(180deg,#ffffff,${p.soft})`,cls:'light'},
+ clinical:{bg:()=>'linear-gradient(180deg,#151515,#2a2a2a 60%,#111)'},
+ floral:{light:1,cls:'light script',bg:p=>`linear-gradient(180deg,#fff7f9,${p.soft} 55%,#ffeef4)`},
+ boho:{light:1,cls:'light serif',bg:()=>'linear-gradient(180deg,#f7efe3,#efe0cb)'},
+ vintage:{light:1,cls:'light',bg:()=>'linear-gradient(180deg,#fdf3df,#f7e3bd)'},
+ kawaii:{light:1,cls:'light',bg:p=>`linear-gradient(180deg,#fff0f7,${p.soft} 60%,#e8f6ff)`},
+ luxury:{cls:'serif',bg:()=>'linear-gradient(160deg,#0a0a0a,#1d1a12 55%,#000)'},
+ watercolor:{light:1,cls:'light script',bg:()=>'linear-gradient(180deg,#ffffff,#f4f8ff)'},
+ garden:{light:1,cls:'light serif',bg:()=>'linear-gradient(180deg,#f4fbf0,#dff0d2)'},
+ nautical:{bg:p=>`linear-gradient(180deg,#0b2a4a,${p.c1} 70%,#0e7c86)`},
+ rustic:{light:1,cls:'light serif',bg:()=>'linear-gradient(180deg,#e8d5b5,#d9bd8f)'},
+ corporate:{light:1,cls:'light',bg:()=>'linear-gradient(180deg,#ffffff,#eef3f9)'}
+};
+function styleArt(style,p){
+ const F=(e,pts)=>pts.map(q=>`<div class="corner" style="${q}">${e}</div>`).join('');
+ if(style==='floral')return F('🌸',['left:.25in;top:.2in','right:.25in;top:.35in;font-size:48px','left:.3in;bottom:.3in;font-size:52px','right:.3in;bottom:.2in'])+F('🌿',['left:1.1in;top:.15in;font-size:40px','right:1.1in;bottom:.15in;font-size:40px']);
+ if(style==='boho')return `<div class="arch" style="background:linear-gradient(180deg,#e8b48c,#d98e5f);opacity:.55"></div><div class="arch" style="width:52%;height:50%;top:13%;background:#f3e2c7;opacity:.8"></div>`;
+ if(style==='vintage')return [0,1,2,3].map(i=>`<div style="position:absolute;left:0;right:0;top:${i*26}px;height:16px;background:${['#e4572e','#f2a03d','#e9c46a','#2a9d8f'][i]}"></div><div style="position:absolute;left:0;right:0;bottom:${i*26}px;height:16px;background:${['#2a9d8f','#e9c46a','#f2a03d','#e4572e'][i]}"></div>`).join('');
+ if(style==='kawaii')return F('⭐',['left:.4in;top:.4in;font-size:44px','right:.5in;top:1in;font-size:36px','left:.6in;bottom:.8in;font-size:38px'])+F('💗',['right:.4in;bottom:.5in;font-size:46px','left:1.2in;top:.3in;font-size:34px'])+`<div class="dots" style="background-image:radial-gradient(rgba(214,51,108,.25) 3px,transparent 3.6px)"></div>`;
+ if(style==='luxury')return '<div class="frame"></div><div class="frame2"></div>'+F('✦',['left:.6in;top:.55in;color:#ffd166;font-size:34px','right:.6in;top:.55in;color:#ffd166;font-size:34px','left:.6in;bottom:.55in;color:#ffd166;font-size:34px','right:.6in;bottom:.55in;color:#ffd166;font-size:34px']);
+ if(style==='watercolor')return `<div class="blob" style="width:5in;height:5in;left:-1.6in;top:-1.4in;background:radial-gradient(circle,${p.c2}66,transparent 68%)"></div><div class="blob" style="width:4.6in;height:4.6in;right:-1.4in;top:2in;background:radial-gradient(circle,${p.pop}55,transparent 68%)"></div><div class="blob" style="width:4.2in;height:4.2in;left:.6in;bottom:-1.4in;background:radial-gradient(circle,${p.gold}66,transparent 68%)"></div>`;
+ if(style==='garden')return F('🌿',['left:.2in;top:.15in','right:.2in;top:.15in;transform:scaleX(-1)','left:.2in;bottom:.15in;transform:scaleY(-1)','right:.2in;bottom:.15in;transform:scale(-1,-1)'])+F('🌼',['left:1.2in;top:.25in;font-size:40px','right:1.2in;bottom:.25in;font-size:40px']);
+ if(style==='nautical')return F('⚓',['left:.35in;top:.3in;font-size:48px','right:.35in;bottom:.9in;font-size:48px'])+`<svg class="wave" viewBox="0 0 1000 220" preserveAspectRatio="none"><path d="M0,110 C200,40 380,190 600,110 C780,50 900,150 1000,90 L1000,220 L0,220 Z" fill="rgba(255,255,255,.9)"/><path d="M0,160 C240,90 420,225 640,150 C800,100 920,180 1000,135 L1000,220 L0,220 Z" fill="rgba(14,124,134,.85)"/></svg>`;
+ if(style==='rustic')return '<div class="stitch"></div>'+F('🌻',['left:.45in;top:.4in;font-size:46px','right:.45in;bottom:.4in;font-size:46px']);
+ if(style==='corporate')return `<div style="position:absolute;left:0;top:0;width:100%;height:1.15in;background:linear-gradient(90deg,#173f6e,${p.c1})"></div><div style="position:absolute;right:-1in;bottom:-1in;width:3.4in;height:3.4in;transform:rotate(45deg);background:${p.c1};opacity:.16"></div>`;
+ if(style==='clinical')return `<svg class="ecg" style="position:absolute;left:11%;top:56%" viewBox="0 0 600 90"><polyline points="0,45 150,45 190,10 235,80 275,25 305,45 600,45" fill="none" stroke="#e63946" stroke-width="7" stroke-linejoin="round"/></svg>`;
+ return '';
+}
+/* interior theme that matches the cover style */
+function theme(style,p){
+ const T={head:`linear-gradient(90deg,${p.deep},${p.c1} 45%,${p.c2} 80%,${p.c3})`,th:`linear-gradient(90deg,${p.c1},${p.c2})`,alt:'#f2f7fb',border:'#9fb3c4',radius:'12px',font:'Verdana,Geneva,sans-serif',belongs:`linear-gradient(160deg,${p.soft},#fff 70%)`,bborder:p.c1};
+ const M={
+  preview:{head:'#222',th:'#222',alt:'#f4f4f4',border:'#888',radius:'0'},
+  clinical:{head:'#151515',th:'#b02334',alt:'#fdf0f1',border:'#c9a3a8',radius:'6px'},
+  floral:{head:'linear-gradient(90deg,#d6336c,#f78fb3)',th:'linear-gradient(90deg,#e75480,#f2a0bb)',alt:'#fff3f7',border:'#e8b7c8',radius:'20px',font:'Georgia,serif'},
+  boho:{head:'linear-gradient(90deg,#b06a3b,#d98e5f)',th:'linear-gradient(90deg,#c47a45,#e0a878)',alt:'#faf3e7',border:'#d8bd98',radius:'22px',font:'Georgia,serif'},
+  vintage:{head:'linear-gradient(90deg,#e4572e,#f2a03d)',th:'linear-gradient(90deg,#d96c2c,#e9c46a)',alt:'#fdf6e3',border:'#d9b380',radius:'4px'},
+  kawaii:{head:'linear-gradient(90deg,#ff8fb3,#8ecdf0)',th:'linear-gradient(90deg,#ff9ec0,#a5d8f5)',alt:'#fff5fa',border:'#f3c6da',radius:'24px'},
+  luxury:{head:'#111',th:'linear-gradient(90deg,#8a6d1f,#c9a227)',alt:'#faf6e9',border:'#c9b26a',radius:'2px',font:'Georgia,serif'},
+  watercolor:{head:`linear-gradient(90deg,${p.c2},${p.pop})`,th:`linear-gradient(90deg,${p.c1},${p.c2})`,alt:'#f4f9ff',border:'#bcd3e8',radius:'18px',font:'Georgia,serif'},
+  garden:{head:'linear-gradient(90deg,#2e7d32,#66bb6a)',th:'linear-gradient(90deg,#388e3c,#81c784)',alt:'#f1f8ee',border:'#a9cba0',radius:'16px',font:'Georgia,serif'},
+  nautical:{head:'linear-gradient(90deg,#0b2a4a,#0e7c86)',th:'linear-gradient(90deg,#144a73,#14919b)',alt:'#eef6f8',border:'#9fc3cf',radius:'8px'},
+  rustic:{head:'linear-gradient(90deg,#7a4a1e,#a9743a)',th:'linear-gradient(90deg,#8a5a2b,#c49a5c)',alt:'#faf3e3',border:'#cbb083',radius:'6px',font:'Georgia,serif'},
+  corporate:{head:'linear-gradient(90deg,#173f6e,#2456c8)',th:'linear-gradient(90deg,#1d4e89,#2f6fd0)',alt:'#eef3f9',border:'#a9bdd4',radius:'2px'}
+ };
+ return Object.assign(T,M[style]||{});
+}
+
 function frontCover(o){
- return `<div class="page cover" style="width:${o.w}in;height:${o.h}in;background:linear-gradient(150deg,${o.p.deep},${o.p.c1} 34%,${o.p.c2} 68%,${o.p.c3})">
- ${coverArt(o.style,o.p)}<div class="inner">
+ const m=META[o.style]||{};
+ const hero=o.style==='preview'
+  ? `<div class="mocktable"><table><thead><tr>${o.cols.slice(0,4).map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${'<tr>'+o.cols.slice(0,4).map(()=>'<td></td>').join('')+'</tr>'.repeat(5)}</tbody></table></div>`
+  : `<div class="hero"><div class="iconring">${o.icon}</div><span class="orbit" style="left:-8px;top:34px">✦</span><span class="orbit" style="right:-8px;top:52px">♥</span><span class="orbit" style="left:18px;bottom:8px">✓</span><span class="orbit" style="right:20px;bottom:2px">★</span></div>`;
+ return `<div class="page cover ${m.cls||''}" style="width:${o.w}in;height:${o.h}in;background:${m.bg?m.bg(o.p):`linear-gradient(150deg,${o.p.deep},${o.p.c1} 34%,${o.p.c2} 68%,${o.p.c3})`}">
+ ${m.bg?`<div class="art">${styleArt(o.style,o.p)}</div>`:coverArt(o.style,o.p)}<div class="inner">
  <div class="pill">${o.large?'★ Large Print Edition ★':'★ Daily Record Book ★'}</div>
- <div class="hero"><div class="iconring">${o.icon}</div><span class="orbit" style="left:-8px;top:34px">✦</span><span class="orbit" style="right:-8px;top:52px">♥</span><span class="orbit" style="left:18px;bottom:8px">✓</span><span class="orbit" style="right:20px;bottom:2px">★</span></div>
+ ${hero}
  <h2>${o.title}</h2><div class="rule"></div>
  <div class="sub">Track it &nbsp;•&nbsp; Record it &nbsp;•&nbsp; Never forget</div>
  <div class="chips"><span class="chip">✓ ${o.pages} Log Pages</span><span class="chip">✓ Easy to Fill In</span><span class="chip">✓ ${o.w} × ${o.h} in</span></div>
  <div class="auth">${o.author}</div></div></div>`;
 }
 function backCover(o){
- return `<div class="page cover" style="width:${o.w}in;height:${o.h}in;background:linear-gradient(210deg,${o.p.c3},${o.p.c2} 38%,${o.p.c1} 72%,${o.p.deep})">
- ${coverArt(o.style,o.p)}<div class="inner">
+ const m=META[o.style]||{};
+ return `<div class="page cover ${m.cls||''}" style="width:${o.w}in;height:${o.h}in;background:${m.bg?m.bg(o.p):`linear-gradient(210deg,${o.p.c3},${o.p.c2} 38%,${o.p.c1} 72%,${o.p.deep})`}">
+ ${m.bg?`<div class="art">${styleArt(o.style,o.p)}</div>`:coverArt(o.style,o.p)}<div class="inner">
  <div class="pill">★ Keep Every Record ★</div>
  <div class="iconring" style="width:118px;height:118px;font-size:58px;margin-top:26px">${o.icon}</div>
  <h2 style="font-size:38px">${o.title}</h2><div class="rule"></div>
@@ -166,23 +249,23 @@ function generate(){
  const t=T[$('tpl').value],cols=($('custom').value.trim()||t[1]).split(',').map(s=>s.trim()).filter(Boolean);
  const [w,h]=$('trim').value.split('x').map(Number),pages=+$('pages').value,large=$('print').value==='large';
  const p=palette($('anycolor').value),title=esc($('title').value||t[0]),author=esc($('author').value);
- const o={w,h,pages,large,p,title,author,icon:t[2],style:$('style').value};
+ const o={w,h,pages,large,p,title,author,icon:t[2],style:$('style').value,cols:cols.map(esc)};const th=theme(o.style,p);
  const rows=large?14:20;let html='',logPages=pages,notesPage=false;
  $('printSize').textContent=`@page{size:${w}in ${h}in;margin:0}`;
  html+=frontCover(o);
- html+=`<div class="page" style="width:${w}in;height:${h}in"><div class="belongs" style="background:linear-gradient(160deg,${p.soft},#fff 70%);border:4px solid ${p.c1}">
+ html+=`<div class="page" style="width:${w}in;height:${h}in"><div class="belongs" style="background:${th.belongs};border:4px solid ${th.bborder};border-radius:${th.radius};font-family:${th.font}">
  <div style="font-size:52px">${t[2]}</div><h2 style="color:${p.deep};margin:10px 0 4px">This book belongs to</h2>
  <p style="border-bottom:3px solid ${p.c2};height:52px"></p>
  <h3 style="margin-top:64px;color:${p.deep}">How to use</h3>
  <p style="line-height:1.7;font-size:16px">Write one entry on each line. Keep this book in one place and fill it in every day — small daily notes become a record you can trust.</p></div></div>`;
- const head='<thead><tr>'+cols.map(c=>`<th style="background:linear-gradient(90deg,${p.c1},${p.c2})">${esc(c)}</th>`).join('')+'</tr></thead>';
- const body='<tbody>'+Array.from({length:rows},()=>'<tr>'+cols.map(()=>'<td></td>').join('')+'</tr>').join('')+'</tbody>';
- const pageHead=label=>`<div class="pagehead" style="background:linear-gradient(90deg,${p.deep},${p.c1} 45%,${p.c2} 80%,${p.c3})"><span class="pi">${t[2]}</span><h3>${label}</h3></div>`;
+ const head='<thead><tr>'+cols.map(c=>`<th style="background:${th.th};border-color:${th.border}">${esc(c)}</th>`).join('')+'</tr></thead>';
+ const body='<tbody>'+Array.from({length:rows},(_,ri)=>'<tr>'+cols.map(()=>`<td style="border-color:${th.border};${ri%2?`background:${th.alt}`:''}"></td>`).join('')+'</tr>').join('')+'</tbody>';
+ const pageHead=label=>`<div class="pagehead" style="background:${th.head};border-radius:${th.radius};font-family:${th.font}"><span class="pi">${t[2]}</span><h3>${label}</h3></div>`;
  if(t[3]==='az'){const per=Math.max(1,Math.round(pages/26));logPages=26*per;
    for(const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')for(let q=0;q<per;q++)
      html+=`<div class="page" style="width:${w}in;height:${h}in"><div class="az" style="color:${p.c1};border-bottom:5px solid ${p.gold}">${L}</div><table class="${large?'large':'normal'}" style="margin-top:18px">${head}${body}</table><div class="pageno" style="background:${p.c1}">${L}</div></div>`;
  }else for(let q=1;q<=pages;q++)
-   html+=`<div class="page" style="width:${w}in;height:${h}in">${pageHead(title)}<table class="${large?'large':'normal'}">${head}${body}</table><div class="pageno" style="background:linear-gradient(90deg,${p.c1},${p.c2})">${q}</div></div>`;
+   html+=`<div class="page" style="width:${w}in;height:${h}in">${pageHead(title)}<table class="${large?'large':'normal'}">${head}${body}</table><div class="pageno" style="background:${th.head};border-radius:${th.radius}">${q}</div></div>`;
  if((1+logPages)%2){notesPage=true;html+=`<div class="page" style="width:${w}in;height:${h}in">${pageHead('Notes')}${`<p style="border-bottom:2px solid ${p.soft};height:38px"></p>`.repeat(large?14:20)}</div>`}
  html+=backCover(o);
  $('preview').innerHTML=html;
