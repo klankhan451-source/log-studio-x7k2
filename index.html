@@ -1,24 +1,50 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LogBook Studio Pro — KDP Log Book Maker</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#f4f6f8;color:#1c2430}
-header{background:linear-gradient(135deg,#173f6e,#1f6f8b);color:#fff;text-align:center;padding:26px 16px}header h1{margin:0 0 6px;font-size:28px}header p{margin:0;opacity:.93}
-.wrap{max-width:920px;margin:auto;padding:16px 14px 60px}.card{background:#fff;border:1px solid #d9e0e6;border-radius:14px;padding:18px;margin:14px 0}
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,Geneva,sans-serif;background:#eef2f7;color:#1c2430}
+header{background:linear-gradient(120deg,#0e7c86,#2456c8 45%,#7b2d8b 80%,#d6336c);color:#fff;text-align:center;padding:28px 16px}header h1{margin:0 0 6px;font-size:30px;letter-spacing:.5px;text-shadow:0 2px 10px rgba(0,0,0,.25)}header p{margin:0;opacity:.95}
+.wrap{max-width:920px;margin:auto;padding:16px 14px 60px}.card{background:#fff;border:1px solid #d9e0e6;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 18px rgba(20,40,80,.06)}
 label{display:block;font-weight:bold;margin:13px 0 6px}select,input{width:100%;padding:12px;border:1px solid #ccd6df;border-radius:10px;font-size:15px;background:#fff}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>div{flex:1;min-width:190px}
-.big{display:block;width:100%;padding:17px;border:0;border-radius:12px;background:#1f6f8b;color:#fff;font-size:19px;font-weight:bold;cursor:pointer;margin-top:18px}
-.big:hover{background:#185a72}.ghost{background:#eef4f8;color:#173f6e;border:2px solid #b9cfdd}
+.big{display:block;width:100%;padding:17px;border:0;border-radius:12px;background:linear-gradient(90deg,#0e7c86,#2456c8,#7b2d8b);color:#fff;font-size:19px;font-weight:bold;cursor:pointer;margin-top:18px}
+.big:hover{filter:brightness(1.08)}.ghost{background:#eef4f8;color:#173f6e;border:2px solid #b9cfdd}
 #gate{max-width:460px;margin:40px auto}.err{color:#b00020;font-weight:bold}.ok{color:#0b6e4f;font-weight:bold}.hint{color:#5a6672;font-size:13.5px;line-height:1.5}
-#preview{margin-top:18px}.page{background:#fff;margin:18px auto;box-shadow:0 2px 14px rgba(0,0,0,.18);padding:.55in .5in;overflow:hidden;position:relative}
-.cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff}
-.cover h2{font-size:42px;line-height:1.15;margin:14px 20px}.cover .sub{font-size:19px}.cover .auth{margin-top:46px;font-size:18px}
-.ring{width:110px;height:110px;border:6px solid rgba(255,255,255,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:bold}
-table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa7b4;padding:7px 6px;font-size:13px;text-align:left}th{background:#e8eff5}
-.large td{height:44px;font-size:16px}.normal td{height:32px}.pageno{position:absolute;bottom:.3in;right:.5in;color:#667}
-.az{font-size:54px;font-weight:bold;color:#173f6e;border-bottom:4px solid #1f6f8b;padding-bottom:8px}
-@media print{body{background:#fff}header,.noprint{display:none!important}.wrap{padding:0;max-width:none}.page{margin:0;box-shadow:none;page-break-after:always}}
-</style></head><body>
-<header class="noprint"><h1>LogBook Studio Pro</h1><p>Make a ready-to-publish KDP log book in minutes — no credits, no subscription.</p></header>
+#preview{margin-top:18px}
+.page{background:#fff;margin:18px auto;box-shadow:0 4px 22px rgba(0,0,0,.22);padding:.55in .5in;overflow:hidden;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+/* ---------- colourful professional covers ---------- */
+.cover{padding:0;color:#fff;text-align:center}
+.cover .art{position:absolute;inset:0;overflow:hidden}
+.cover .blob{position:absolute;border-radius:50%}
+.cover .ringline{position:absolute;border-radius:50%;border:3px solid rgba(255,209,102,.75)}
+.cover .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 2.2px,transparent 2.6px);background-size:34px 34px;opacity:.5}
+.cover .frame{position:absolute;inset:.32in;border:3px solid rgba(255,209,102,.9);border-radius:18px;pointer-events:none}
+.cover .frame2{position:absolute;inset:.42in;border:1px solid rgba(255,255,255,.65);border-radius:13px;pointer-events:none}
+.cover .wave{position:absolute;left:0;right:0;bottom:-6px;width:100%;height:19%}
+.cover .inner{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.75in .65in}
+.cover .pill{display:inline-block;padding:9px 22px;border:2px solid rgba(255,209,102,.95);border-radius:999px;background:rgba(0,0,0,.22);color:#ffe9a8;font-size:14px;font-weight:bold;letter-spacing:3px;text-transform:uppercase}
+.cover .iconring{width:168px;height:168px;margin:34px 0 8px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.5),rgba(255,255,255,.14) 55%,rgba(0,0,0,.16));border:6px solid #ffd166;box-shadow:0 14px 34px rgba(0,0,0,.32),inset 0 0 0 8px rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:82px;line-height:1}
+.cover h2{font-size:54px;line-height:1.12;margin:20px 10px 8px;text-shadow:0 4px 18px rgba(0,0,0,.38);letter-spacing:.4px}
+.cover .rule{width:190px;height:6px;border-radius:99px;background:linear-gradient(90deg,transparent,#ffd166,#fff,#ffd166,transparent);margin:14px auto}
+.cover .sub{font-size:21px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.cover .chips{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cover .chip{padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.92);color:#173f6e;font-size:13.5px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.22)}
+.cover .auth{margin-top:44px;font-size:20px;font-weight:bold;letter-spacing:2.5px;text-transform:uppercase;color:#ffe9a8;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.cover .blurb{max-width:5.6in;margin:26px auto 0;padding:24px 28px;border-radius:18px;background:rgba(255,255,255,.94);color:#243447;font-size:17px;line-height:1.65;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.cover .blurb b{color:#173f6e}
+.cover .barcode{position:absolute;right:.55in;bottom:.5in;z-index:4;width:1.9in;height:1.15in;background:#fff;border-radius:8px;color:#333;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:1px;text-align:center;padding:8px}
+/* ---------- interior ---------- */
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #9fb3c4;padding:7px 6px;font-size:13px;text-align:left}
+th{color:#fff;font-weight:bold}
+tbody tr:nth-child(even) td{background:#f2f7fb}
+.large td{height:44px;font-size:16px}.normal td{height:32px}
+.pageno{position:absolute;bottom:.3in;right:.5in;color:#fff;font-weight:bold;padding:4px 13px;border-radius:999px;font-size:13px}
+.pagehead{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:12px 16px;border-radius:12px;color:#fff}
+.pagehead .pi{font-size:26px}.pagehead h3{margin:0;font-size:19px;letter-spacing:.4px}
+.az{font-size:54px;font-weight:bold;padding-bottom:8px}
+.belongs{border-radius:18px;padding:34px 36px;color:#243447}
+@media print{body{background:#fff}header,.noprint{display:none!important}.wrap{padding:0;max-width:none}.page{margin:0;box-shadow:none;page-break-after:always;page-break-inside:avoid}.page:last-child{page-break-after:auto}}
+</style><style id="printSize">@page{size:8.5in 11in;margin:0}</style></head><body>
+<header class="noprint"><h1>LogBook Studio Pro</h1><p>Make a ready-to-publish KDP log book in minutes — colourful professional covers, no credits, no subscription.</p></header>
 <div class="wrap">
 <div id="gate" class="card noprint"><h2>Enter your licence</h2><p class="hint">Use the name and code from your claim page. Personal licence — the books you create are yours to publish and sell on KDP &amp; Etsy.</p>
 <label>Your name</label><input id="gname" placeholder="e.g. Test"><label>Licence code</label><input id="gcode" placeholder="LOG-XXXXXX">
@@ -34,9 +60,17 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa7b4;padding
 <div><label>Log pages</label><select id="pages"><option>50</option><option selected>100</option><option>120</option><option>150</option><option>200</option></select></div>
 <div><label>Print size</label><select id="print"><option value="normal">Normal</option><option value="large">Large print</option></select></div></div>
 <div class="row">
-<div><label>Cover colour</label><select id="color"><option value="#173f6e">Navy Blue</option><option value="#0b6e4f">Forest Green</option><option value="#7b2d8b">Purple</option><option value="#b03a2e">Brick Red</option><option value="#c47f17">Mustard Gold</option><option value="#0e7c86">Teal</option><option value="#333333">Charcoal</option><option value="#d6336c">Pink</option></select></div>
-<div><label>Any colour</label><input type="color" id="anycolor" value="#173f6e" style="height:46px;padding:4px"></div>
-<div><label>Cover style</label><select id="style"><option value="classic">Classic</option><option value="ring">Circle Badge</option><option value="band">Top Band</option><option value="minimal">Minimal</option></select></div></div>
+<div><label>Cover colour</label><select id="color">
+<option value="#0e7c86">Teal Ocean</option><option value="#2456c8">Royal Blue</option><option value="#7b2d8b">Royal Purple</option>
+<option value="#d6336c">Magenta Pink</option><option value="#e4572e">Sunset Orange</option><option value="#c0392b">Coral Red</option>
+<option value="#0b6e4f">Emerald Green</option><option value="#173f6e">Navy Blue</option><option value="#b8860b">Mustard Gold</option>
+<option value="#0fa3a3">Turquoise</option><option value="#8e2455">Burgundy Berry</option><option value="#3a2e8f">Indigo Violet</option></select></div>
+<div><label>Any colour</label><input type="color" id="anycolor" value="#0e7c86" style="height:46px;padding:4px"></div>
+<div><label>Cover style (8 colourful designs)</label><select id="style">
+<option value="gradient">Sunset Gradient</option><option value="waves">Ocean Waves</option><option value="royal">Royal Gold Frame</option>
+<option value="bloom">Colour Bloom</option><option value="geometric">Geometric Pop</option><option value="stars">Starlight Dots</option>
+<option value="botanical">Botanical Rings</option><option value="stripe">Bold Diagonal</option></select></div></div>
+<p class="hint">Every cover is full-colour: a rich gradient made from your colour, gold accents, a big category icon, and a matching back cover with blurb + barcode area. Interior headers and page numbers match your cover colour automatically.</p>
 <button class="big" onclick="generate()">GENERATE MY BOOK</button>
 <button class="big ghost" onclick="window.print()">PRINT / SAVE AS PDF</button>
 <p class="hint" id="info"></p></div>
@@ -44,23 +78,23 @@ table{width:100%;border-collapse:collapse}th,td{border:1px solid #9aa7b4;padding
 </div></div>
 <script>
 const T=[
-["Blood Pressure Log","Date,Time,Systolic,Diastolic,Pulse,Notes"],["Blood Sugar Log","Date,Time,Before Meal,After Meal,Medicine,Notes"],
-["Medication Tracker","Date,Medicine,Dose,Time Taken,Side Effects,Notes"],["Mileage Log","Date,From,To,Start Miles,End Miles,Total,Purpose"],
-["Vehicle Maintenance Log","Date,Mileage,Service,Cost,Next Due,Notes"],["Truck Driver Log","Date,Start,End,Hours,Miles,Load,Notes"],
-["Fishing Log","Date,Place,Weather,Bait,Fish Caught,Weight,Notes"],["Hunting Log","Date,Place,Weather,Seen,Harvest,Notes"],
-["Rental Property Log","Date,Tenant,Rent Due,Rent Paid,Repairs,Notes"],["Cleaning Schedule Log","Date,Room,Task,Done By,Time,Notes"],
-["Workout Log","Date,Exercise,Sets,Reps,Weight,Notes"],["Weight Loss Tracker","Date,Weight,Waist,Food,Exercise,Notes"],
-["Food Diary","Date,Breakfast,Lunch,Dinner,Snacks,Calories"],["Sleep Tracker","Date,Bedtime,Wake Time,Hours,Quality,Dreams"],
-["Mood Tracker","Date,Mood (1-10),Energy,Sleep,What Helped,Notes"],["Period Tracker","Date,Flow,Symptoms,Mood,Pain,Notes"],
-["Baby Feeding Log","Date,Time,Feed Type,Amount,Diaper,Sleep,Notes"],["Pet Care Log","Date,Food,Medicine,Vet,Weight,Notes"],
-["Garden Log","Date,Plant,Watered,Fertilizer,Growth,Notes"],["Chicken Egg Log","Date,Eggs Collected,Broken,Sold,Feed,Notes"],
-["Beehive Log","Date,Hive,Inspection,Honey,Queen Seen,Notes"],["Fishing Charter Log","Date,Client,Hours,Catch,Payment,Notes"],
-["Hair Salon Client Log","Date,Client,Service,Colour Formula,Price,Next Visit"],["Nail Client Log","Date,Client,Service,Colour,Price,Notes"],
-["Tutoring Log","Date,Student,Subject,Homework,Progress,Notes"],["Music Practice Log","Date,Piece,Minutes,Focus,Teacher Notes"],
-["Reading Log","Date,Book,Author,Pages,Rating,Notes"],["Expense Tracker","Date,Item,Category,Paid By,Amount,Notes"],
-["Password Log Book (A-Z)","Website,Username,Password,Notes","az"],["Address Book (A-Z)","Name,Address,Phone,Email,Birthday","az"]];
+["Blood Pressure Log","Date,Time,Systolic,Diastolic,Pulse,Notes","❤️"],["Blood Sugar Log","Date,Time,Before Meal,After Meal,Medicine,Notes","🩸"],
+["Medication Tracker","Date,Medicine,Dose,Time Taken,Side Effects,Notes","💊"],["Mileage Log","Date,From,To,Start Miles,End Miles,Total,Purpose","🚗"],
+["Vehicle Maintenance Log","Date,Mileage,Service,Cost,Next Due,Notes","🔧"],["Truck Driver Log","Date,Start,End,Hours,Miles,Load,Notes","🚚"],
+["Fishing Log","Date,Place,Weather,Bait,Fish Caught,Weight,Notes","🎣"],["Hunting Log","Date,Place,Weather,Seen,Harvest,Notes","🦌"],
+["Rental Property Log","Date,Tenant,Rent Due,Rent Paid,Repairs,Notes","🏠"],["Cleaning Schedule Log","Date,Room,Task,Done By,Time,Notes","🧹"],
+["Workout Log","Date,Exercise,Sets,Reps,Weight,Notes","🏋️"],["Weight Loss Tracker","Date,Weight,Waist,Food,Exercise,Notes","⚖️"],
+["Food Diary","Date,Breakfast,Lunch,Dinner,Snacks,Calories","🍎"],["Sleep Tracker","Date,Bedtime,Wake Time,Hours,Quality,Dreams","🌙"],
+["Mood Tracker","Date,Mood (1-10),Energy,Sleep,What Helped,Notes","😊"],["Period Tracker","Date,Flow,Symptoms,Mood,Pain,Notes","🌸"],
+["Baby Feeding Log","Date,Time,Feed Type,Amount,Diaper,Sleep,Notes","👶"],["Pet Care Log","Date,Food,Medicine,Vet,Weight,Notes","🐾"],
+["Garden Log","Date,Plant,Watered,Fertilizer,Growth,Notes","🌿"],["Chicken Egg Log","Date,Eggs Collected,Broken,Sold,Feed,Notes","🐔"],
+["Beehive Log","Date,Hive,Inspection,Honey,Queen Seen,Notes","🐝"],["Fishing Charter Log","Date,Client,Hours,Catch,Payment,Notes","⛵"],
+["Hair Salon Client Log","Date,Client,Service,Colour Formula,Price,Next Visit","💇"],["Nail Client Log","Date,Client,Service,Colour,Price,Notes","💅"],
+["Tutoring Log","Date,Student,Subject,Homework,Progress,Notes","📚"],["Music Practice Log","Date,Piece,Minutes,Focus,Teacher Notes","🎵"],
+["Reading Log","Date,Book,Author,Pages,Rating,Notes","📖"],["Expense Tracker","Date,Item,Category,Paid By,Amount,Notes","💰"],
+["Password Log Book (A-Z)","Website,Username,Password,Notes","🔐","az"],["Address Book (A-Z)","Name,Address,Phone,Email,Birthday","📒","az"]];
 const $=id=>document.getElementById(id);
-T.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=t[0];$('tpl').appendChild(o)});
+T.forEach((t,i)=>{let o=document.createElement('option');o.value=i;o.textContent=t[2]+' '+t[0];$('tpl').appendChild(o)});
 function sync(){ $('title').value=T[$('tpl').value][0]; }
 $('tpl').onchange=sync;sync();
 $('color').onchange=()=>$('anycolor').value=$('color').value;
@@ -69,26 +103,84 @@ function unlock(){const n=$('gname').value.trim(),c=$('gcode').value.trim().toUp
 function show(){$('gate').style.display='none';$('studio').style.display='block'}
 if(localStorage.getItem('logbook-licence'))show();
 function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+/* one chosen colour -> a rich 4-stop colourful palette (hue rotation) */
+function palette(hex){
+ const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;
+ const mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0;const d=mx-mn;
+ if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}
+ const s=Math.min(88,Math.max(58,(d/(1-Math.abs(mx+mn-1)||1))*100));
+ const c=(dh,l,ss)=>`hsl(${Math.round((h+dh+360)%360)},${ss||s}%,${l}%)`;
+ return {deep:c(-14,24),c1:c(0,38),c2:c(42,46),c3:c(96,52),pop:c(180,58,90),soft:c(42,94,70),gold:'#ffd166'};
+}
+function coverArt(style,p){
+ const blobs=`<div class="blob" style="width:4.6in;height:4.6in;right:-1.5in;top:-1.6in;background:radial-gradient(circle,${p.pop}cc,transparent 68%)"></div>
+ <div class="blob" style="width:4in;height:4in;left:-1.4in;bottom:-1.2in;background:radial-gradient(circle,${p.gold}b8,transparent 68%)"></div>
+ <div class="blob" style="width:2.2in;height:2.2in;left:.4in;top:.7in;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 68%)"></div>`;
+ const rings=`<div class="ringline" style="width:3.4in;height:3.4in;right:-1.2in;top:-1.1in"></div>
+ <div class="ringline" style="width:2.5in;height:2.5in;right:-.75in;top:-.65in;border-color:rgba(255,255,255,.55)"></div>
+ <div class="ringline" style="width:3in;height:3in;left:-1.3in;bottom:-1.1in"></div>`;
+ const wave=`<svg class="wave" viewBox="0 0 1000 220" preserveAspectRatio="none"><path d="M0,120 C220,30 380,210 600,120 C780,50 900,150 1000,90 L1000,220 L0,220 Z" fill="rgba(255,209,102,.85)"/><path d="M0,165 C240,80 420,235 640,155 C800,100 920,185 1000,140 L1000,220 L0,220 Z" fill="rgba(255,255,255,.92)"/></svg>`;
+ const geo=[12,58,84].map((x,i)=>`<div style="position:absolute;left:${x}%;top:${[8,72,16][i]}%;width:${[1.5,1.9,1][i]}in;height:${[1.5,1.9,1][i]}in;transform:rotate(${[24,-18,40][i]}deg);border-radius:22px;background:${[p.pop,p.gold,'rgba(255,255,255,.35)'][i]};opacity:.5"></div>`).join('');
+ let extra=blobs+rings;
+ if(style==='waves')extra=blobs+wave;
+ if(style==='royal')extra=blobs+'<div class="frame"></div><div class="frame2"></div>';
+ if(style==='bloom')extra=blobs+blobs.replaceAll('right:-1.5in;top:-1.6in','left:-1.5in;top:2.2in')+rings;
+ if(style==='geometric')extra=geo+rings;
+ if(style==='stars')extra='<div class="dots"></div>'+blobs+rings;
+ if(style==='botanical')extra=rings+rings.replaceAll('right:-1.2in;top:-1.1in','left:-1.2in;top:3.4in')+blobs;
+ if(style==='stripe')extra=`<div style="position:absolute;inset:0;background:linear-gradient(115deg,transparent 52%,rgba(255,209,102,.9) 52%,rgba(255,209,102,.9) 58%,rgba(255,255,255,.9) 58%,rgba(255,255,255,.9) 61%,transparent 61%)"></div>`+blobs;
+ return `<div class="art">${extra}</div>`;
+}
+function frontCover(o){
+ return `<div class="page cover" style="width:${o.w}in;height:${o.h}in;background:linear-gradient(150deg,${o.p.deep},${o.p.c1} 34%,${o.p.c2} 68%,${o.p.c3})">
+ ${coverArt(o.style,o.p)}<div class="inner">
+ <div class="pill">${o.large?'★ Large Print Edition ★':'★ Daily Record Book ★'}</div>
+ <div class="iconring">${o.icon}</div>
+ <h2>${o.title}</h2><div class="rule"></div>
+ <div class="sub">Track it &nbsp;•&nbsp; Record it &nbsp;•&nbsp; Never forget</div>
+ <div class="chips"><span class="chip">✓ ${o.pages} Log Pages</span><span class="chip">✓ Easy to Fill In</span><span class="chip">✓ ${o.w} × ${o.h} in</span></div>
+ <div class="auth">${o.author}</div></div></div>`;
+}
+function backCover(o){
+ return `<div class="page cover" style="width:${o.w}in;height:${o.h}in;background:linear-gradient(210deg,${o.p.c3},${o.p.c2} 38%,${o.p.c1} 72%,${o.p.deep})">
+ ${coverArt(o.style,o.p)}<div class="inner">
+ <div class="pill">★ Keep Every Record ★</div>
+ <div class="iconring" style="width:118px;height:118px;font-size:58px;margin-top:26px">${o.icon}</div>
+ <h2 style="font-size:38px">${o.title}</h2><div class="rule"></div>
+ <div class="blurb">Keep every record in <b>one beautiful place</b>.<br><br>
+ ✓ &nbsp;${o.pages} clear, ready-to-fill log pages<br>
+ ✓ &nbsp;${o.large?'Large, easy-to-read print':'Clean tables with room to write'}<br>
+ ✓ &nbsp;Perfect for home, work &amp; travel<br><br>
+ <b>Start today — one line a day is all it takes.</b></div>
+ <div class="auth">${o.author}</div></div>
+ <div class="barcode">ISBN / BARCODE<br>AREA</div></div>`;
+}
 function generate(){
  const t=T[$('tpl').value],cols=($('custom').value.trim()||t[1]).split(',').map(s=>s.trim()).filter(Boolean);
  const [w,h]=$('trim').value.split('x').map(Number),pages=+$('pages').value,large=$('print').value==='large';
- const color=$('anycolor').value,title=esc($('title').value||t[0]),author=esc($('author').value);
- const rows=large?14:20;let html='';
- const badge=$('style').value==='ring'?'<div class="ring">LOG</div>':'';
- const band=$('style').value==='band'?'border-top:70px solid rgba(255,255,255,.25);':'';
- html+=`<div class="page cover" style="width:${w}in;height:${h}in;background:${color};${band}">${badge}<h2>${title}</h2><div class="sub">${large?'Large Print Edition':'Daily Record Book'}</div><div class="auth">${author}</div></div>`;
- html+=`<div class="page" style="width:${w}in;height:${h}in"><h2>This book belongs to</h2><p style="margin-top:60px;border-bottom:2px solid #999;height:40px"></p><h3 style="margin-top:70px">How to use</h3><p>Write one entry on each line. Keep this book in one place and fill it in every day.</p></div>`;
- const head='<tr>'+cols.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr>';
- const body=Array.from({length:rows},()=>'<tr>'+cols.map(()=>'<td></td>').join('')+'</tr>').join('');
- if(t[2]==='az'){const per=Math.max(1,Math.round(pages/26));
-   for(const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')for(let p=0;p<per;p++)
-     html+=`<div class="page" style="width:${w}in;height:${h}in"><div class="az">${L}</div><table class="${large?'large':'normal'}" style="margin-top:18px">${head}${body}</table><div class="pageno">${L}</div></div>`;
- }else for(let p=1;p<=pages;p++)
-   html+=`<div class="page" style="width:${w}in;height:${h}in"><h3 style="margin:0 0 12px;color:${color}">${title}</h3><table class="${large?'large':'normal'}">${head}${body}</table><div class="pageno">${p}</div></div>`;
- html+=`<div class="page cover" style="width:${w}in;height:${h}in;background:${color}"><h2>${title}</h2><div class="sub">Keep every record in one place.</div><div class="auth">${author}</div></div>`;
+ const p=palette($('anycolor').value),title=esc($('title').value||t[0]),author=esc($('author').value);
+ const o={w,h,pages,large,p,title,author,icon:t[2],style:$('style').value};
+ const rows=large?14:20;let html='',logPages=pages,notesPage=false;
+ $('printSize').textContent=`@page{size:${w}in ${h}in;margin:0}`;
+ html+=frontCover(o);
+ html+=`<div class="page" style="width:${w}in;height:${h}in"><div class="belongs" style="background:linear-gradient(160deg,${p.soft},#fff 70%);border:4px solid ${p.c1}">
+ <div style="font-size:52px">${t[2]}</div><h2 style="color:${p.deep};margin:10px 0 4px">This book belongs to</h2>
+ <p style="border-bottom:3px solid ${p.c2};height:52px"></p>
+ <h3 style="margin-top:64px;color:${p.deep}">How to use</h3>
+ <p style="line-height:1.7;font-size:16px">Write one entry on each line. Keep this book in one place and fill it in every day — small daily notes become a record you can trust.</p></div></div>`;
+ const head='<thead><tr>'+cols.map(c=>`<th style="background:linear-gradient(90deg,${p.c1},${p.c2})">${esc(c)}</th>`).join('')+'</tr></thead>';
+ const body='<tbody>'+Array.from({length:rows},()=>'<tr>'+cols.map(()=>'<td></td>').join('')+'</tr>').join('')+'</tbody>';
+ const pageHead=label=>`<div class="pagehead" style="background:linear-gradient(90deg,${p.deep},${p.c1} 45%,${p.c2} 80%,${p.c3})"><span class="pi">${t[2]}</span><h3>${label}</h3></div>`;
+ if(t[3]==='az'){const per=Math.max(1,Math.round(pages/26));logPages=26*per;
+   for(const L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')for(let q=0;q<per;q++)
+     html+=`<div class="page" style="width:${w}in;height:${h}in"><div class="az" style="color:${p.c1};border-bottom:5px solid ${p.gold}">${L}</div><table class="${large?'large':'normal'}" style="margin-top:18px">${head}${body}</table><div class="pageno" style="background:${p.c1}">${L}</div></div>`;
+ }else for(let q=1;q<=pages;q++)
+   html+=`<div class="page" style="width:${w}in;height:${h}in">${pageHead(title)}<table class="${large?'large':'normal'}">${head}${body}</table><div class="pageno" style="background:linear-gradient(90deg,${p.c1},${p.c2})">${q}</div></div>`;
+ if((1+logPages)%2){notesPage=true;html+=`<div class="page" style="width:${w}in;height:${h}in">${pageHead('Notes')}${`<p style="border-bottom:2px solid ${p.soft};height:38px"></p>`.repeat(large?14:20)}</div>`}
+ html+=backCover(o);
  $('preview').innerHTML=html;
- const interior=pages+1,spine=(interior%2?interior+1:interior)*0.002252;
- $('info').innerHTML=`<span class="ok">Book ready.</span> Cover + ${interior} interior pages + back cover. KDP wrap width for white paper: <b>${(0.25+2*w+spine).toFixed(3)} x ${(h+0.25).toFixed(2)} in</b> (spine ${spine.toFixed(3)} in). Use Print / Save as PDF, then check in KDP Print Previewer before publishing.`;
+ const interior=1+logPages+(notesPage?1:0),spine=interior*0.002252;
+ $('info').innerHTML=`<span class="ok">Book ready — colourful cover included.</span> ${interior} interior pages (title page + ${logPages} log pages${notesPage?' + notes page':''}), plus front/back cover preview. KDP wrap size for white paper: <b>${(0.25+2*w+spine).toFixed(3)} x ${(h+0.25).toFixed(2)} in</b> (spine ${spine.toFixed(3)} in). Print / Save as PDF at 100% with no margins and background graphics ON; for KDP upload the interior pages (not the first/last cover preview) and check in KDP Print Previewer before publishing.`;
  $('preview').scrollIntoView({behavior:'smooth'});
 }
 </script></body></html>
